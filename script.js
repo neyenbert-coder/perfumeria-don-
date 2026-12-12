@@ -58,7 +58,7 @@
                 precioAnterior: null,
                 badge: "Eau de Parfum",
                 rating: 4.9,
-            imagen: "hawas-for-him-viper.png"
+            imagen: "hawas-for-him-viper.png",
                 colores: {
                     frascoTop: "#D9C38E",
                     frascoBot: "#9E844A",
@@ -87,7 +87,7 @@
                 precioAnterior: null,
                 badge: "Eau de Parfum",
                 rating: 4.8,
-               imagen: "hawas-for-him-tropical.png"
+               imagen: "hawas-for-him-tropical.png",
                 colores: {
                     frascoTop: "#9EE88F",
                     frascoBot: "#45B649",
