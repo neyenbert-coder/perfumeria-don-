@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Don Carlos Perfumería | Fragancias Masculinas Exclusivas</title>
+
+    <!-- Favicon SVG con la identidad Don Carlos RQTA. SINCE 2026 -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FBFBF9' stroke='%2338BDF8' stroke-width='2.5'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='Georgia, serif' font-style='italic' font-weight='bold' font-size='18' fill='%230F172A'%3EDC%3C/text%3E%3Cpath d='M50 11 L52 16 L57 18 L52 20 L50 25 L48 20 L43 18 L48 16 Z' fill='%230284C7'/%3E%3Ctext x='32' y='53' text-anchor='middle' font-family='Arial, sans-serif' font-weight='bold' font-size='8' letter-spacing='1' fill='%230F172A'%3ERQTA 26%3C/text%3E%3C/svg%3E">
+
+    <!-- Google Fonts: Plus Jakarta Sans + Playfair Display (Estilo editorial limpio Natura) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@1.79.0/dist/umd/lucide.min.js"></script>
+
+    <!-- Configuración de Tailwind con paleta estricta Blanco (#FFFFFF), Negro (#0F172A) y Celeste (#0284C7 / #38BDF8) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        marca: {
+                            negro: '#0F172A',
+                            blanco: '#FFFFFF',
+                            celeste: '#38BDF8',
+                            celesteOscuro: '#0284C7',
+                            celesteClaro: '#E0F2FE',
+                            grisSuave: '#F8FAFC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body class="font-sans antialiased selection:bg-marca-celeste selection:text-marca-negro">
+
+    <!-- =====================================================================
+         1. TOP BAR PROMOCIONAL INTERACTIVA (Solo Efectivo y Transferencia)
+    ====================================================================== -->
+    <div class="bg-marca-negro text-marca-blanco text-xs sm:text-sm py-2.5 px-4 relative z-50 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto flex items-center justify-between sm:justify-center gap-4">
+            <button onclick="cambiarPromoTop(-1)" aria-label="Promoción anterior" class="p-1 rounded-full text-gray-400 hover:text-marca-celeste hover:bg-gray-800 transition-colors">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+
+            <button onclick="accionPromoTop()" class="flex items-center justify-center gap-2 tracking-wide text-center hover:text-marca-celeste transition-colors cursor-pointer">
+                <span class="inline-block w-2 h-2 rounded-full bg-marca-celeste animate-pulse shrink-0"></span>
+                <span id="top-bar-text" class="font-medium">
+                    Envío <span class="text-marca-celeste font-semibold">GRATIS</span> en compras superiores a $80.000 &nbsp;|&nbsp; <span class="underline decoration-marca-celeste">Aboná en Efectivo o Transferencia Bancaria</span>
+                </span>
+            </button>
+
+            <button onclick="cambiarPromoTop(1)" aria-label="Siguiente promoción" class="p-1 rounded-full text-gray-400 hover:text-marca-celeste hover:bg-gray-800 transition-colors">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. HEADER PRINCIPAL STICKY (Todos los botones 100% funcionales)
+    ====================================================================== -->
+    <header class="sticky top-0 z-40 bg-marca-blanco/95 backdrop-blur-md border-b border-gray-100 shadow-xs transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-3">
+
+                <!-- Botón Menú Hamburguesa Móvil -->
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-full text-marca-negro hover:bg-marca-celesteClaro transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+
+                <!-- Logo Don Carlos Perfumería -->
+                <a href="#inicio" onclick="resetearTodo(event)" class="flex items-center group shrink-0 py-1" aria-label="Don Carlos Perfumería - Inicio">
+                    <!-- Si preferís usar directamente tu archivo de imagen local en lugar del SVG, podés colocar: <img src="assets/logo-don-carlos.jpg" alt="DonCarlos Perfumería Masculina" class="h-14 sm:h-16 w-auto rounded-xl object-contain"> -->
+                    <div class="px-2.5 py-1 rounded-xl bg-[#FBFBF9] border border-gray-200/80 group-hover:border-marca-celeste transition-colors flex items-center justify-center shadow-2xs">
+                        <svg viewBox="0 0 320 132" class="h-12 sm:h-14 w-auto overflow-visible" role="img" aria-label="DonCarlos Perfumeria Masculina RQTA. SINCE 20 26">
+                            <!-- Estrella brillante de 4 puntas arriba a la derecha -->
+                            <path d="M266 6 C267.5 16.5 270.5 19.5 284 21 C270.5 22.5 267.5 25.5 266 36 C264.5 25.5 261.5 22.5 248 21 C261.5 19.5 264.5 16.5 266 6 Z" fill="#0F172A"/>
+                            <!-- Marca script retro inclinada "DonCarlos" -->
+                            <text x="156" y="72" text-anchor="middle" transform="rotate(-7.5 156 72)" fill="#0F172A" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="47" letter-spacing="-1.2">DonCarlos</text>
+                            <!-- Subtítulo "PERFUMERIA MASCULINA" -->
+                            <text x="160" y="94" text-anchor="middle" fill="#0F172A" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="700" font-size="9.5" letter-spacing="2.3">PERFUMERIA MASCULINA</text>
+                            <!-- Sello apilado "RQTA. / SINCE 20 / 26" -->
+                            <text x="160" y="110" text-anchor="middle" fill="#0F172A" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="8.5" letter-spacing="1.2">RQTA.</text>
+                            <text x="157" y="119.5" text-anchor="middle" fill="#0F172A" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="8.5" letter-spacing="1.1">SINCE 20</text>
+                            <text x="174" y="128.5" text-anchor="middle" fill="#0F172A" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="8.5" letter-spacing="1.1">26</text>
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- Barra de Búsqueda Central (Desktop) con botón de limpiar -->
+                <div class="hidden md:flex flex-1 max-w-lg mx-4 relative">
+                    <input
+                        type="text"
+                        id="search-input-desktop"
+                        placeholder="Buscá por perfume, marca o nota (ej: cedro, sauvage)..."
+                        class="w-full bg-marca-grisSuave border border-gray-200 text-marca-negro text-sm rounded-full pl-5 pr-20 py-3 focus:outline-none focus:border-marca-celeste focus:ring-2 focus:ring-marca-celesteClaro transition-all placeholder:text-gray-400"
+                    >
+                    <button
+                        id="clear-search-desktop"
+                        onclick="limpiarBusqueda()"
+                        aria-label="Limpiar búsqueda"
+                        class="hidden absolute right-12 top-1/2 -translate-y-1/2 p-1.5 text-gray-400 hover:text-marca-negro transition-colors"
+                        title="Limpiar búsqueda"
+                    >
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                    <button
+                        onclick="enfocarBusquedaYCatalogo('desktop')"
+                        aria-label="Buscar"
+                        class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-marca-negro text-marca-blanco flex items-center justify-center hover:bg-marca-celesteOscuro transition-colors"
+                    >
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Acciones de Usuario (Favoritos con contador, Mi Cuenta, Carrito) -->
+                <div class="flex items-center gap-1.5 sm:gap-2.5">
+                    <!-- Botón Favoritos -->
+                    <button onclick="abrirFavoritosDrawer()" aria-label="Mis favoritos" class="relative p-2.5 rounded-full text-marca-negro hover:bg-marca-celesteClaro transition-colors group" title="Mis Favoritos">
+                        <i data-lucide="heart" class="w-5 h-5 group-hover:text-marca-celesteOscuro transition-colors"></i>
+                        <span id="fav-count" class="hidden absolute -top-0.5 -right-0.5 bg-marca-celesteOscuro text-marca-blanco text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                            0
+                        </span>
+                    </button>
+
+                    <!-- Botón Mi Cuenta / Cliente Frecuente -->
+                    <button onclick="abrirModalCuenta()" aria-label="Mi cuenta" class="flex items-center gap-2 p-2.5 sm:px-3.5 sm:py-2 rounded-full border border-gray-200 text-xs font-semibold text-marca-negro hover:border-marca-celeste hover:bg-marca-celesteClaro/50 transition-all" title="Mi Cuenta / Club Don Carlos">
+                        <i data-lucide="user" class="w-4 h-4 text-marca-celesteOscuro"></i>
+                        <span id="header-user-label" class="hidden sm:inline">Mi Cuenta</span>
+                    </button>
+
+                    <!-- Botón Carrito / Bolsa -->
+                    <button id="open-cart-btn" aria-label="Abrir bolsa de compras" class="relative flex items-center gap-2 bg-marca-negro text-marca-blanco px-3.5 sm:px-4 py-2.5 rounded-full hover:bg-marca-celesteOscuro transition-all shadow-xs group">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 text-marca-celeste group-hover:text-marca-blanco transition-colors"></i>
+                        <span class="hidden sm:inline text-sm font-medium">Mi Bolsa</span>
+                        <span id="cart-count" class="bg-marca-celeste text-marca-negro text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barra de búsqueda en Móvil -->
+            <div class="md:hidden pb-3">
+                <div class="relative">
+                    <input
+                        type="text"
+                        id="search-input-mobile"
+                        placeholder="Buscar perfumes, marcas o notas..."
+                        class="w-full bg-marca-grisSuave border border-gray-200 text-marca-negro text-sm rounded-full pl-4 pr-16 py-2.5 focus:outline-none focus:border-marca-celeste"
+                    >
+                    <button
+                        id="clear-search-mobile"
+                        onclick="limpiarBusqueda()"
+                        aria-label="Limpiar búsqueda"
+                        class="hidden absolute right-9 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-marca-negro"
+                    >
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="enfocarBusquedaYCatalogo('mobile')" aria-label="Buscar" class="absolute right-3 top-1/2 -translate-y-1/2 text-marca-negro">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Horizontal de Navegación -->
+        <nav class="border-t border-gray-100 bg-marca-blanco">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <ul class="flex items-center justify-start lg:justify-center gap-2 sm:gap-6 overflow-x-auto no-scrollbar py-3 text-sm font-medium">
+                    <li>
+                        <button onclick="seleccionarCategoriaYScroll('Todos')" data-nav-cat="Todos" class="nav-cat-btn whitespace-nowrap px-4 py-1.5 rounded-full bg-marca-negro text-marca-blanco transition-all">
+                            Catálogo (Todos)
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="seleccionarCategoriaYScroll('Masculino')" data-nav-cat="Masculino" class="nav-cat-btn whitespace-nowrap px-4 py-1.5 rounded-full text-marca-negro hover:bg-marca-celesteClaro transition-all">
+                            Masculino
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="seleccionarCategoriaYScroll('Nicho y Exclusivos')" data-nav-cat="Nicho y Exclusivos" class="nav-cat-btn whitespace-nowrap px-4 py-1.5 rounded-full text-marca-negro hover:bg-marca-celesteClaro transition-all">
+                            Nicho y Exclusivos
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="seleccionarCategoriaYScroll('Sets y Regalos')" data-nav-cat="Sets y Regalos" class="nav-cat-btn whitespace-nowrap px-4 py-1.5 rounded-full text-marca-negro hover:bg-marca-celesteClaro transition-all">
+                            Sets y Regalos
+                        </button>
+                    </li>
+                    <li>
+                        <a href="#nosotros-contacto" class="whitespace-nowrap px-4 py-1.5 rounded-full text-marca-negro hover:bg-marca-celesteClaro transition-all inline-block">
+                            Nosotros / Contacto
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- =====================================================================
+         3. HERO BANNER EDITORIAL MASCULINO (Blanco, Negro & Celeste)
+    ====================================================================== -->
+    <section id="inicio" class="relative overflow-hidden bg-gradient-to-br from-marca-celesteClaro via-marca-blanco to-marca-celesteClaro/40 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-marca-negro text-marca-blanco text-xs font-semibold tracking-wider uppercase">
+                        <span class="w-2 h-2 rounded-full bg-marca-celeste"></span>
+                        Alta Perfumería Masculina · Colección 2026
+                    </span>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-marca-negro leading-[1.1]">
+                        Esencias con carácter para <span class="italic text-marca-celesteOscuro">dejar tu huella.</span>
+                    </h1>
+                    <p class="text-gray-600 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Especialistas exclusivos en fragancias para hombres. Descubrí perfumes importados, creaciones de autor y sets de regalo con la distinción de Don Carlos Perfumería.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <button onclick="seleccionarCategoriaYScroll('Todos')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-marca-negro text-marca-blanco font-semibold text-sm hover:bg-marca-celesteOscuro transition-all shadow-md text-center">
+                            Explorar Catálogo
+                        </button>
+                        <button onclick="seleccionarCategoriaYScroll('Sets y Regalos')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-marca-blanco text-marca-negro border-2 border-marca-negro font-semibold text-sm hover:bg-marca-celesteClaro hover:border-marca-celesteOscuro transition-all text-center">
+                            Sets y Regalos
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 flex justify-center">
+                    <div class="relative w-full max-w-md aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-4 border-marca-blanco bg-marca-blanco">
+                        <div id="heroCarrusel" class="absolute inset-0 select-none" aria-roledescription="carrusel" aria-label="Perfumes destacados">
+                            <div id="heroPista" class="flex h-full" style="transition: transform .7s ease-in-out;"></div>
+                            <button id="heroPrev" type="button" aria-label="Anterior" class="absolute left-2 top-[42%] -translate-y-1/2 w-9 h-9 rounded-full bg-marca-blanco/90 text-marca-negro shadow flex items-center justify-center hover:bg-marca-negro hover:text-marca-blanco transition text-lg font-bold">&#8249;</button>
+                            <button id="heroNext" type="button" aria-label="Siguiente" class="absolute right-2 top-[42%] -translate-y-1/2 w-9 h-9 rounded-full bg-marca-blanco/90 text-marca-negro shadow flex items-center justify-center hover:bg-marca-negro hover:text-marca-blanco transition text-lg font-bold">&#8250;</button>
+                            <div id="heroPuntos" class="absolute left-0 right-0 flex justify-center gap-1.5" style="bottom: 6.5rem;"></div>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4 bg-marca-blanco/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-marca-celesteClaro flex items-center justify-between">
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-marca-celesteOscuro">Exclusivo Hombres</p>
+                                <p class="text-sm font-bold text-marca-negro">Fragancias 100% Originales</p>
+                            </div>
+                            <button onclick="seleccionarCategoriaYScroll('Nicho y Exclusivos')" class="px-3.5 py-1.5 rounded-full bg-marca-negro text-marca-blanco hover:bg-marca-celesteOscuro text-xs font-bold transition-colors">
+                                Ver Nicho →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. ACCESOS VISUALES POR COLECCIÓN (Estilo Natura)
+    ====================================================================== -->
+    <section class="py-12 bg-marca-blanco border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <h2 class="text-xs font-bold uppercase tracking-[0.2em] text-marca-celesteOscuro">Explorá nuestras líneas</h2>
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-marca-negro mt-1">Colecciones Masculinas</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                <button onclick="seleccionarCategoriaYScroll('Todos')" class="group flex flex-col items-center text-center focus:outline-none">
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 border-2 border-gray-200 group-hover:border-marca-celeste transition-all duration-300 shadow-xs group-hover:shadow-md bg-marca-grisSuave overflow-hidden">
+                        <img data-prod-img="11" data-prod-cat="" style="object-position: center 78%;" alt="Todos los perfumes" class="w-full h-full object-cover rounded-full group-hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <span class="mt-3 text-sm font-semibold text-marca-negro group-hover:text-marca-celesteOscuro transition-colors">Todos</span>
+                </button>
+
+                <button onclick="seleccionarCategoriaYScroll('Masculino')" class="group flex flex-col items-center text-center focus:outline-none">
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 border-2 border-gray-200 group-hover:border-marca-celeste transition-all duration-300 shadow-xs group-hover:shadow-md bg-marca-grisSuave overflow-hidden">
+                        <img data-prod-img="13" data-prod-cat="Masculino" style="object-position: center 85%;" alt="Masculino" class="w-full h-full object-cover rounded-full group-hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <span class="mt-3 text-sm font-semibold text-marca-negro group-hover:text-marca-celesteOscuro transition-colors">Masculino</span>
+                </button>
+
+                <button onclick="seleccionarCategoriaYScroll('Nicho y Exclusivos')" class="group flex flex-col items-center text-center focus:outline-none">
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 border-2 border-gray-200 group-hover:border-marca-celeste transition-all duration-300 shadow-xs group-hover:shadow-md bg-marca-grisSuave overflow-hidden">
+                        <img data-prod-img="14" data-prod-cat="Nicho y Exclusivos" style="object-position: center 82%;" alt="Nicho y Exclusivos" class="w-full h-full object-cover rounded-full group-hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <span class="mt-3 text-sm font-semibold text-marca-negro group-hover:text-marca-celesteOscuro transition-colors">Nicho y Exclusivos</span>
+                </button>
+
+                <button onclick="seleccionarCategoriaYScroll('Sets y Regalos')" class="group flex flex-col items-center text-center focus:outline-none">
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 border-2 border-gray-200 group-hover:border-marca-celeste transition-all duration-300 shadow-xs group-hover:shadow-md bg-marca-grisSuave overflow-hidden">
+                        <img data-prod-img="7" data-prod-cat="Sets y Regalos" style="object-position: center 54%;" alt="Sets y Regalos" class="w-full h-full object-cover rounded-full group-hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <span class="mt-3 text-sm font-semibold text-marca-negro group-hover:text-marca-celesteOscuro transition-colors">Sets y Regalos</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. CATÁLOGO DE PRODUCTOS CON LOS 4 FILTROS EXACTOS Y ORDENAMIENTO
+    ====================================================================== -->
+    <main id="catalogo" class="py-14 bg-marca-blanco">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Encabezado y Selector de Ordenamiento -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span id="catalog-subtitle" class="text-xs font-bold uppercase tracking-widest text-marca-celesteOscuro">Catálogo Oficial</span>
+                    <h2 id="catalog-title" class="font-serif text-3xl sm:text-4xl font-bold text-marca-negro mt-1">Todos los Perfumes</h2>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <span id="product-counter" class="text-sm text-gray-500 font-medium">Mostrando 15 productos</span>
+                    <select id="sort-select" onchange="renderizarProductos()" aria-label="Ordenar productos" class="bg-marca-grisSuave border border-gray-200 text-marca-negro text-sm rounded-full px-4 py-2.5 focus:outline-none focus:border-marca-celeste cursor-pointer font-medium">
+                        <option value="destacados">Ordenar por: Destacados</option>
+                        <option value="menor-precio">Precio: Menor a Mayor</option>
+                        <option value="mayor-precio">Precio: Mayor a Menor</option>
+                        <option value="nombre-az">Nombre: A - Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- BARRA DE FILTROS DE CATEGORÍA EXACTA -->
+            <div class="flex flex-wrap items-center gap-2.5 pb-8 mb-8 border-b border-gray-100" role="tablist" aria-label="Filtros de categoría">
+                <button onclick="filtrarPorCategoria('Todos')" data-cat="Todos" class="cat-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-marca-negro text-marca-blanco shadow-xs transition-all">
+                    Todos
+                </button>
+                <button onclick="filtrarPorCategoria('Masculino')" data-cat="Masculino" class="cat-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-marca-grisSuave text-marca-negro border border-gray-200 hover:border-marca-celeste hover:bg-marca-celesteClaro/50 transition-all">
+                    Masculino
+                </button>
+                <button onclick="filtrarPorCategoria('Nicho y Exclusivos')" data-cat="Nicho y Exclusivos" class="cat-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-marca-grisSuave text-marca-negro border border-gray-200 hover:border-marca-celeste hover:bg-marca-celesteClaro/50 transition-all">
+                    Nicho y Exclusivos
+                </button>
+                <button onclick="filtrarPorCategoria('Sets y Regalos')" data-cat="Sets y Regalos" class="cat-filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-marca-grisSuave text-marca-negro border border-gray-200 hover:border-marca-celeste hover:bg-marca-celesteClaro/50 transition-all">
+                    Sets y Regalos
+                </button>
+            </div>
+
+            <!-- Grilla de Productos -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8"></div>
+
+            <!-- Estado Vacío -->
+            <div id="empty-state" class="hidden text-center py-16 px-4 bg-marca-grisSuave rounded-3xl border border-gray-100">
+                <div class="w-16 h-16 rounded-full bg-marca-celesteClaro text-marca-celesteOscuro flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="search-x" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold text-marca-negro">No encontramos fragancias con ese criterio</h3>
+                <p class="text-gray-500 text-sm mt-2 max-w-md mx-auto">Probá buscando con otro término o volvé a explorar todo nuestro catálogo masculino.</p>
+                <button onclick="resetearTodo()" class="mt-6 px-6 py-3 rounded-full bg-marca-negro text-marca-blanco text-sm font-semibold hover:bg-marca-celesteOscuro transition-colors">
+                    Ver todos los perfumes
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         6. SECCIÓN DE BENEFICIOS Y ASESORAMIENTO OLFATIVO POR WHATSAPP
+    ====================================================================== -->
+    <section class="bg-marca-celesteClaro/70 border-y border-marca-celeste/30 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+
+            <!-- Banner de Asesoramiento Personalizado -->
+            <div class="bg-marca-negro text-marca-blanco rounded-3xl p-6 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-lg border border-gray-800">
+                <div class="space-y-2 text-center lg:text-left max-w-2xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-marca-celeste/20 text-marca-celeste text-xs font-bold uppercase tracking-wider">
+                        Asesoría Olfativa Gratuita
+                    </span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold">¿No sabés qué fragancia masculina elegir?</h3>
+                    <p class="text-gray-300 text-sm sm:text-base">
+                        Contanos qué aromas te gustan o para qué ocasión buscás el perfume y un especialista de Don Carlos te recomienda la opción ideal.
+                    </p>
+                </div>
+                <button onclick="consultarAsesoriaWhatsApp()" class="w-full sm:w-auto shrink-0 px-7 py-4 rounded-full bg-marca-celeste text-marca-negro font-bold text-sm hover:bg-marca-blanco transition-all flex items-center justify-center gap-2.5 shadow-md">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Consultar por WhatsApp</span>
+                </button>
+            </div>
+
+            <!-- Pilares de Confianza (Solo Efectivo y Transferencia) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="bg-marca-blanco p-6 rounded-2xl shadow-xs border border-marca-celesteClaro flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-marca-negro text-marca-celeste flex items-center justify-center shrink-0">
+                        <i data-lucide="truck" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-marca-negro text-base">Envíos a todo el país</h4>
+                        <p class="text-xs text-gray-600 mt-1 leading-relaxed">Gratis superando los $80.000. Embalaje reforzado para cada frasco.</p>
+                    </div>
+                </div>
+
+                <div class="bg-marca-blanco p-6 rounded-2xl shadow-xs border border-marca-celesteClaro flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-marca-negro text-marca-celeste flex items-center justify-center shrink-0">
+                        <i data-lucide="banknote" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-marca-negro text-base">Efectivo o Transferencia</h4>
+                        <p class="text-xs text-gray-600 mt-1 leading-relaxed">Aboná en efectivo al retirar/recibir o mediante transferencia bancaria directa.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. FOOTER CON NEWSLETTER Y MODALES INFORMATIVOS FUNCIONALES
+    ====================================================================== -->
+    <footer id="nosotros-contacto" class="bg-marca-negro text-marca-blanco pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-gray-800">
+
+                <!-- Columna 1: Marca & Nosotros -->
+                <div class="space-y-4">
+                    <div class="inline-flex items-center px-3 py-1.5 rounded-2xl bg-[#FBFBF9] border-2 border-marca-celeste shadow-md">
+                        <svg viewBox="0 0 320 132" class="h-14 w-auto overflow-visible" role="img" aria-label="DonCarlos Perfumeria Masculina RQTA. SINCE 20 26">
+                            <path d="M266 6 C267.5 16.5 270.5 19.5 284 21 C270.5 22.5 267.5 25.5 266 36 C264.5 25.5 261.5 22.5 248 21 C261.5 19.5 264.5 16.5 266 6 Z" fill="#0F172A"/>
+                            <text x="156" y="72" text-anchor="middle" transform="rotate(-7.5 156 72)" fill="#0F172A" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="47" letter-spacing="-1.2">DonCarlos</text>
+                            <text x="160" y="94" text-anchor="middle" fill="#0F172A" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="700" font-size="9.5" letter-spacing="2.3">PERFUMERIA MASCULINA</text>
+                            <text x="160" y="110" text-anchor="middle" fill="#0F172A" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="8.5" letter-spacing="1.2">RQTA.</text>
+                            <text x="157" y="119.5" text-anchor="middle" fill="#0F172A" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="8.5" letter-spacing="1.1">SINCE 20</text>
+                            <text x="174" y="128.5" text-anchor="middle" fill="#0F172A" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="8.5" letter-spacing="1.1">26</text>
+                        </svg>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Tienda especializada exclusivamente en alta perfumería para hombres. Seleccionamos fragancias internacionales, perfumes nicho y sets de regalo con atención personalizada.
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <button onclick="abrirModalInfo('nosotros')" class="text-xs font-semibold text-marca-celeste hover:underline flex items-center gap-1">
+                            <span>Conocé nuestra historia</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Categorías del Catálogo -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-marca-celeste mb-4">Catálogo Masculino</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><button onclick="seleccionarCategoriaYScroll('Todos')" class="hover:text-marca-blanco transition-colors">Todos los Perfumes</button></li>
+                        <li><button onclick="seleccionarCategoriaYScroll('Masculino')" class="hover:text-marca-blanco transition-colors">Masculino Clásico & Moderno</button></li>
+                        <li><button onclick="seleccionarCategoriaYScroll('Nicho y Exclusivos')" class="hover:text-marca-blanco transition-colors">Nicho y Exclusivos</button></li>
+                        <li><button onclick="seleccionarCategoriaYScroll('Sets y Regalos')" class="hover:text-marca-blanco transition-colors">Sets y Regalos</button></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Información Útil -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-marca-celeste mb-4">Información Útil</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><button onclick="abrirModalInfo('envios')" class="hover:text-marca-blanco transition-colors">Políticas de Envío y Entregas</button></li>
+                        <li><button onclick="abrirModalInfo('pagos')" class="hover:text-marca-blanco transition-colors">Medios de Pago (Efectivo y Transferencia)</button></li>
+                        <li><button onclick="abrirModalInfo('cambios')" class="hover:text-marca-blanco transition-colors">Garantía de Originalidad y Cambios</button></li>
+                        <li><button onclick="consultarAsesoriaWhatsApp()" class="hover:text-marca-celeste transition-colors flex items-center gap-1.5">
+                            <i data-lucide="message-circle" class="w-4 h-4 text-marca-celeste"></i>
+                            <span>Contacto Directo WhatsApp</span>
+                        </button></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 4: Newsletter Funcional -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-marca-celeste mb-4">Club Don Carlos</h4>
+                    <p class="text-xs text-gray-400 mb-4 leading-relaxed">
+                        Suscribite para recibir lanzamientos masculinos exclusivos y beneficios especiales en tu próxima compra.
+                    </p>
+                    <form id="newsletter-form" onsubmit="suscribirNewsletter(event)" class="space-y-2.5">
+                        <input
+                            type="email"
+                            id="newsletter-email"
+                            required
+                            placeholder="Tu correo electrónico..."
+                            class="w-full px-4 py-2.5 rounded-full bg-gray-900 border border-gray-700 text-sm text-marca-blanco placeholder:text-gray-500 focus:outline-none focus:border-marca-celeste"
+                        >
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-full bg-marca-celeste text-marca-negro font-bold text-xs uppercase tracking-wider hover:bg-marca-blanco transition-colors">
+                            Suscribirme
+                        </button>
+                    </form>
+                    <p id="newsletter-feedback" class="hidden text-xs text-marca-celeste font-medium mt-2"></p>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>© 2026 Don Carlos Perfumería. Todos los derechos reservados.</p>
+                <p>Pagos: Efectivo y Transferencia Bancaria • Precios en ARS.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         8. BOTÓN FLOTANTE DE WHATSAPP
+    ====================================================================== -->
+    <button
+        onclick="consultarAsesoriaWhatsApp()"
+        aria-label="Contactar por WhatsApp"
+        class="fixed bottom-5 left-5 z-40 w-14 h-14 rounded-full bg-marca-negro text-marca-celeste border-2 border-marca-celeste shadow-2xl hover:bg-marca-celesteOscuro hover:text-marca-blanco transition-all flex items-center justify-center group"
+        title="Escribinos por WhatsApp"
+    >
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </button>
+
+    <!-- =====================================================================
+         9. DRAWER LATERAL: CARRITO / BOLSA DE COMPRAS COMPLETO
+    ====================================================================== -->
+    <div id="cart-overlay" class="fixed inset-0 bg-marca-negro/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-marca-blanco z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+        <div class="bg-marca-negro text-marca-blanco px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-marca-celeste"></i>
+                <h2 class="font-serif text-lg font-bold">Tu Bolsa de Compras</h2>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="empty-cart-btn" onclick="vaciarCarrito()" class="hidden text-xs text-gray-400 hover:text-marca-celeste underline px-2 py-1">
+                    Vaciar bolsa
+                </button>
+                <button id="close-cart-btn" aria-label="Cerrar carrito" class="p-2 rounded-full text-gray-400 hover:text-marca-blanco hover:bg-gray-800 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Barra de Progreso Envío Gratis -->
+        <div class="bg-marca-celesteClaro px-6 py-3 border-b border-marca-celeste/30">
+            <p id="free-shipping-msg" class="text-xs font-semibold text-marca-negro text-center mb-1.5">
+                Sumá $80.000 para obtener ENVÍO GRATIS
+            </p>
+            <div class="w-full h-2 bg-marca-blanco rounded-full overflow-hidden">
+                <div id="free-shipping-bar" class="h-full bg-marca-celesteOscuro transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Lista de Productos en el Carrito -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+        <!-- Footer del Carrito (Entrega, Medio de Pago Efectivo/Transferencia, Notas, Totales y WhatsApp) -->
+        <div id="cart-footer" class="border-t border-gray-200 p-5 bg-marca-grisSuave space-y-3.5 hidden">
+
+            <!-- Selector de Método de Entrega -->
+            <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-marca-negro mb-1.5">Método de entrega</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="seleccionarMetodoEntrega('Envío a domicilio')" id="btn-entrega-envio" class="py-2 px-3 rounded-xl text-xs font-bold border border-marca-negro bg-marca-negro text-marca-blanco transition-all">
+                        Envío a domicilio
+                    </button>
+                    <button type="button" onclick="seleccionarMetodoEntrega('Retiro en local')" id="btn-entrega-retiro" class="py-2 px-3 rounded-xl text-xs font-bold border border-gray-200 bg-marca-blanco text-marca-negro hover:border-marca-celeste transition-all">
+                        Retiro en local
+                    </button>
+                </div>
+            </div>
+
+            <!-- Selector de Medio de Pago (Únicamente Transferencia Bancaria o Efectivo) -->
+            <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-marca-negro mb-1.5">Medio de pago</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="seleccionarMedioPago('Transferencia Bancaria')" id="btn-pago-transferencia" class="py-2 px-3 rounded-xl text-xs font-bold border border-marca-negro bg-marca-negro text-marca-blanco transition-all">
+                        Transferencia
+                    </button>
+                    <button type="button" onclick="seleccionarMedioPago('Efectivo')" id="btn-pago-efectivo" class="py-2 px-3 rounded-xl text-xs font-bold border border-gray-200 bg-marca-blanco text-marca-negro hover:border-marca-celeste transition-all">
+                        Efectivo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Campo opcional de nombre/notas del cliente -->
+            <div>
+                <input
+                    type="text"
+                    id="cart-customer-note"
+                    placeholder="Tu nombre o nota adicional (opcional)..."
+                    class="w-full px-3.5 py-2 rounded-xl bg-marca-blanco border border-gray-200 text-xs text-marca-negro placeholder:text-gray-400 focus:outline-none focus:border-marca-celeste"
+                >
+            </div>
+
+            <!-- Totales -->
+            <div class="space-y-1.5 text-sm pt-1">
+                <div class="flex justify-between text-gray-600 text-xs">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal" class="font-semibold text-marca-negro">$0</span>
+                </div>
+                <div class="flex justify-between text-gray-600 text-xs">
+                    <span>Pago</span>
+                    <span id="cart-payment-label" class="font-semibold text-marca-negro">Transferencia Bancaria</span>
+                </div>
+                <div class="flex justify-between text-gray-600 text-xs">
+                    <span>Entrega (<span id="cart-delivery-label">Envío a domicilio</span>)</span>
+                    <span id="cart-shipping" class="font-semibold text-marca-celesteOscuro">A calcular</span>
+                </div>
+                <div class="flex justify-between text-base font-bold text-marca-negro pt-2 border-t border-gray-200">
+                    <span>Total a abonar</span>
+                    <span id="cart-total" class="text-lg">$0</span>
+                </div>
+            </div>
+
+            <button onclick="finalizarCompraWhatsApp()" class="w-full py-3.5 px-6 rounded-full bg-marca-negro text-marca-blanco font-bold text-sm hover:bg-marca-celesteOscuro transition-all shadow-lg flex items-center justify-center gap-2.5 group">
+                <i data-lucide="message-circle" class="w-5 h-5 text-marca-celeste group-hover:text-marca-blanco transition-colors"></i>
+                <span>Finalizar Pedido por WhatsApp</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- =====================================================================
+         10. DRAWER LATERAL: PANEL DE FAVORITOS FUNCIONAL
+    ====================================================================== -->
+    <div id="fav-overlay" class="fixed inset-0 bg-marca-negro/60 backdrop-blur-xs z-50 hidden"></div>
+
+    <aside id="fav-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-marca-blanco z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+        <div class="bg-marca-negro text-marca-blanco px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="heart" class="w-5 h-5 text-marca-celeste fill-marca-celeste"></i>
+                <h2 class="font-serif text-lg font-bold">Mis Favoritos</h2>
+            </div>
+            <button onclick="cerrarFavoritosDrawer()" aria-label="Cerrar favoritos" class="p-2 rounded-full text-gray-400 hover:text-marca-blanco hover:bg-gray-800 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div id="fav-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+    </aside>
+
+    <!-- =====================================================================
+         11. MODAL DE VISTA RÁPIDA / DETALLE OLFATIVO DEL PERFUME
+    ====================================================================== -->
+    <div id="product-modal" class="fixed inset-0 bg-marca-negro/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-marca-blanco rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-gray-100 relative animate-toast max-h-[90vh] flex flex-col">
+            <button onclick="cerrarModalProducto()" aria-label="Cerrar detalle" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-marca-blanco/90 text-marca-negro border border-gray-200 flex items-center justify-center hover:bg-marca-negro hover:text-marca-blanco transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div id="modal-content" class="overflow-y-auto grid grid-cols-1 md:grid-cols-2"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         12. MODAL DE MI CUENTA / CONSULTA DE PEDIDO
+    ====================================================================== -->
+    <div id="account-modal" class="fixed inset-0 bg-marca-negro/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-marca-blanco rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-gray-100 relative animate-toast">
+            <button onclick="cerrarModalCuenta()" aria-label="Cerrar ventana" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-marca-grisSuave text-marca-negro flex items-center justify-center hover:bg-marca-negro hover:text-marca-blanco transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-full bg-marca-negro text-marca-celeste flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="user-check" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-marca-negro">Club Don Carlos</h3>
+                <p class="text-xs text-gray-500 mt-1">Guardá tus datos para agilizar tus pedidos por WhatsApp o consultá el estado de tu envío.</p>
+            </div>
+
+            <form onsubmit="guardarDatosCliente(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-marca-negro mb-1">Nombre y Apellido</label>
+                    <input type="text" id="client-name-input" required placeholder="Ej: Juan Pérez" class="w-full px-4 py-2.5 rounded-xl bg-marca-grisSuave border border-gray-200 text-sm focus:outline-none focus:border-marca-celeste">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-marca-negro mb-1">Correo electrónico</label>
+                    <input type="email" id="client-email-input" required placeholder="juan@ejemplo.com" class="w-full px-4 py-2.5 rounded-xl bg-marca-grisSuave border border-gray-200 text-sm focus:outline-none focus:border-marca-celeste">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-full bg-marca-negro text-marca-blanco font-bold text-sm hover:bg-marca-celesteOscuro transition-colors">
+                    Guardar mis datos
+                </button>
+            </form>
+
+            <div class="mt-5 pt-4 border-t border-gray-100 text-center">
+                <button onclick="consultarEstadoPedidoWhatsApp()" class="text-xs font-bold text-marca-celesteOscuro hover:underline inline-flex items-center gap-1.5">
+                    <i data-lucide="package-search" class="w-4 h-4"></i>
+                    <span>Consultar estado de un pedido anterior por WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         13. MODAL INFORMATIVO DEL FOOTER (Envíos, Pagos, Cambios, Nosotros)
+    ====================================================================== -->
+    <div id="info-modal" class="fixed inset-0 bg-marca-negro/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-marca-blanco rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-gray-100 relative animate-toast">
+            <button onclick="cerrarModalInfo()" aria-label="Cerrar información" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-marca-grisSuave text-marca-negro flex items-center justify-center hover:bg-marca-negro hover:text-marca-blanco transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div id="info-modal-body" class="space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         14. MENÚ MÓVIL LATERAL
+    ====================================================================== -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 bg-marca-negro/60 z-50 hidden"></div>
+    <div id="mobile-menu-drawer" class="fixed top-0 left-0 h-full w-72 bg-marca-blanco z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="bg-marca-negro text-marca-blanco p-5 flex items-center justify-between">
+            <span class="font-serif font-bold text-lg">Don Carlos Perfumería</span>
+            <button id="close-mobile-menu" aria-label="Cerrar menú" class="p-1.5 rounded-full hover:bg-gray-800">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <div class="p-5 space-y-2 flex-1 overflow-y-auto">
+            <p class="text-xs font-bold uppercase tracking-wider text-marca-celesteOscuro mb-3">Categorías</p>
+            <button onclick="seleccionarCategoriaYScroll('Todos'); cerrarMenuMovil()" class="w-full text-left px-4 py-3 rounded-xl font-medium text-marca-negro hover:bg-marca-celesteClaro">Todos</button>
+            <button onclick="seleccionarCategoriaYScroll('Masculino'); cerrarMenuMovil()" class="w-full text-left px-4 py-3 rounded-xl font-medium text-marca-negro hover:bg-marca-celesteClaro">Masculino</button>
+            <button onclick="seleccionarCategoriaYScroll('Nicho y Exclusivos'); cerrarMenuMovil()" class="w-full text-left px-4 py-3 rounded-xl font-medium text-marca-negro hover:bg-marca-celesteClaro">Nicho y Exclusivos</button>
+            <button onclick="seleccionarCategoriaYScroll('Sets y Regalos'); cerrarMenuMovil()" class="w-full text-left px-4 py-3 rounded-xl font-medium text-marca-negro hover:bg-marca-celesteClaro">Sets y Regalos</button>
+
+            <div class="pt-4 mt-4 border-t border-gray-100 space-y-2">
+                <a href="#nosotros-contacto" onclick="cerrarMenuMovil()" class="block w-full text-left px-4 py-3 rounded-xl font-medium text-marca-negro hover:bg-marca-celesteClaro">Nosotros / Contacto</a>
+                <button onclick="cerrarMenuMovil(); consultarAsesoriaWhatsApp()" class="w-full text-left px-4 py-3 rounded-xl font-bold text-marca-celesteOscuro hover:bg-marca-celesteClaro">Asesoría por WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor de Notificaciones Toast -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- =====================================================================
+         PANEL ADMINISTRADOR (oculto). Se abre entrando a  index.html#admin
+         Solo funciona con la cuenta registrada en public.administradores.
+    ====================================================================== -->
+    <div id="admin-overlay" class="hidden fixed inset-0 z-[100] bg-marca-negro/60 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="admin-titulo">
+        <div class="min-h-full flex items-start sm:items-center justify-center p-3 sm:p-6">
+            <div class="w-full max-w-3xl bg-marca-blanco rounded-3xl shadow-2xl border border-gray-100">
+                <div class="flex items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-gray-100">
+                    <h2 id="admin-titulo" class="font-serif text-xl font-bold">Panel administrador</h2>
+                    <div class="flex items-center gap-2 min-w-0">
+                        <div id="admin-sesion" class="flex items-center gap-2 min-w-0"></div>
+                        <button type="button" onclick="cerrarPanelAdmin()" aria-label="Cerrar panel" class="w-9 h-9 rounded-full border border-gray-200 hover:border-marca-celeste hover:bg-marca-celesteClaro transition text-lg leading-none">&times;</button>
+                    </div>
+                </div>
+                <div id="admin-contenido" class="p-5 sm:p-6"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Librería de Supabase (versión fija) y lógica de la tienda -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.1/dist/umd/supabase.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
