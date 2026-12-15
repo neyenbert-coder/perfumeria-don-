@@ -18,7 +18,7 @@
          *     catálogo de respaldo que está más abajo (PRODUCTOS_RESPALDO).
          */
         const SUPABASE_CONFIG = {
-            url: "https://fiszgdmasvmpkbrhgleki.supabase.co",        // <<< PEGÁ ACÁ la URL del proyecto. Ejemplo: "https://abcdefghijk.supabase.co"
+            url: "https://fezgdmasvmpkbrhgleki.supabase.co",        // <<< PEGÁ ACÁ la URL del proyecto. Ejemplo: "https://abcdefghijk.supabase.co"
             anonKey: "sb_publishable_H-yW52ZFqLEsGepCA_kJCg_vmsEJcHG",    // <<< PEGÁ ACÁ la clave PÚBLICA (anon / publishable)
             bucket: "productos",   // Nombre del bucket de Storage donde están las fotos (público)
             tabla: "productos"     // Nombre de la tabla de productos (la crea supabase_1_estructura.sql)
